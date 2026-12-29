@@ -15,8 +15,8 @@ BarFace {
 
     readonly property bool shouldHide: !root.isPreview && hideIdle && !downloading && !hasLink && !justDone && !hasError
     visible: !shouldHide
-
-    padding: root.s(10)
+    property bool isFaceVisible: !shouldHide
+    padding: shouldHide ? 0 : root.s(10)
 
     tooltip: {
         if (!plugin) return "";
